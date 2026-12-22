@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Yasminty ✨</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Quicksand, Playfair Display, Pacifico (EN) & Cairo (AR) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Pacifico&family=Playfair+Display:ital,wght@0,600;1,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pink-bg: #fff0f5;
+      --pink-soft: #fbd3e2;
+      --pink-frame: #f6a6c1;
+      --mauve-dark: #8c3f63;
+      --mauve-deep: #722e4f;
+      --accent-rose: #ff4d88;
+      --cream: #fff9fb;
+    }
+
+    body {
+      font-family: 'Quicksand', 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #fff0f5 0%, #fde6ee 50%, #fff5f8 100%);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      min-height: 100vh;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-ar {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .font-serif-en {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .font-script {
+      font-family: 'Pacifico', cursive;
+    }
+
+    /* Striped pastel background for Scene 1 left panel */
+    .pastel-stripes {
+      background: repeating-linear-gradient(
+        -45deg,
+        #fff5f8,
+        #fff5f8 16px,
+        #fde6ee 16px,
+        #fde6ee 32px
+      );
+    }
+
+    /* Scalloped inner border divider */
+    .scallop-divider {
+      position: relative;
+    }
+    @media (min-width: 768px) {
+      .scallop-divider::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: -10px;
+        bottom: 0;
+        width: 20px;
+        background-image: radial-gradient(circle at 0 10px, transparent 10px, var(--mauve-dark) 10.5px);
+        background-size: 20px 20px;
+        z-index: 10;
+      }
+    }
+
+    /* Shake animation for wrong password */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .animate-shake {
+      animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    /* Floating animation for Mochi & decorations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    /* Candle Flame Flicker */
+    @keyframes flicker {
+      0%   { transform: translateX(-50%) scale(1) rotate(-2deg); opacity: 0.95; }
+      25%  { transform: translateX(-50%) scale(1.06, 0.94) rotate(2deg); opacity: 1; }
+      50%  { transform: translateX(-50%) scale(0.96, 1.05) rotate(-1deg); opacity: 0.9; }
+      75%  { transform: translateX(-50%) scale(1.04, 0.98) rotate(3deg); opacity: 1; }
+      100% { transform: translateX(-50%) scale(1) rotate(-2deg); opacity: 0.95; }
+    }
+
+    .flame {
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 24px;
+      background: radial-gradient(ellipse at bottom, #fff7b2 0%, #ffb703 55%, #ff5400 100%);
+      border-radius: 50% 50% 25% 25% / 65% 65% 35% 35%;
+      box-shadow: 0 0 14px 4px rgba(255, 190, 50, 0.65), 0 0 28px 8px rgba(255, 120, 0, 0.35);
+      animation: flicker 0.25s infinite alternate;
+      transform-origin: center bottom;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .flame.extinguished {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.2);
+      animation: none;
+      box-shadow: none;
+    }
+
+    /* Smoke wisp rising after candle goes out */
+    @keyframes smokeRise {
+      0% { transform: translate(-50%, 0) scale(0.6); opacity: 0; }
+      20% { opacity: 0.65; }
+      100% { transform: translate(-50%, -48px) scale(2.1); opacity: 0; }
+    }
+
+    .smoke {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      background: rgba(215, 200, 210, 0.75);
+      border-radius: 50%;
+      filter: blur(3px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .smoke.active {
+      animation: smokeRise 1.6s ease-out forwards;
+    }
+
+    /* Scene transition */
+    .scene {
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scene.hidden-scene {
+      opacity: 0;
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      transform: scale(0.96);
+    }
+    .scene.active-scene {
+      opacity: 1;
+      pointer-events: auto;
+      position: relative;
+      transform: scale(1);
+    }
+
+    /* Keypad button tactile feedback */
+    .keypad-btn {
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .keypad-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Sparkle floating hearts background */
+    @keyframes driftUp {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.65; }
+      85% { opacity: 0.65; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+    .bg-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      animation: driftUp linear infinite;
+    }
+
+    /* Confetti canvas overlay */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Modal popup animation */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.85) translateY(20px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-pop {
+      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    /* Soft pulse for music button */
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 77, 136, 0.4); }
+      50% { box-shadow: 0 0 0 10px rgba(255, 77, 136, 0); }
+    }
+    .music-playing {
+      animation: softPulse 2s infinite;
+    }
+
+    /* Smooth cursor blink for typewriter */
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background-color: #ff4d88;
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 0.8s infinite;
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-3 sm:p-6 relative">
+
+  <!-- Ambient Floating Music Toggle Button (Top Corner) -->
+  <button
+    type="button"
+    id="btn-music-toggle"
+    aria-label="Toggle ambient music"
+    class="fixed top-4 right-4 z-40 flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/90 backdrop-blur-md border-2 border-[#f6a6c1] text-[#8c3f63] font-bold text-sm shadow-lg hover:scale-105 active:scale-95 transition-all cursor-pointer"
+  >
+    <span id="music-icon" class="text-lg">🔇</span>
+    <span id="music-label" class="hidden sm:inline">Music Box</span>
+  </button>
+
+  <!-- Background Floating Hearts Layer -->
+  <div id="bg-hearts-container" class="fixed inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Main Responsive Container -->
+  <main class="relative z-10 w-full max-w-4xl">
+
+    <!-- ==================== SCENE 1: LOCK SCREEN ==================== -->
+    <section id="scene-lock" class="scene active-scene w-full rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white grid grid-cols-1 md:grid-cols-2 bg-white">
+      
+      <!-- Left Side: Cute Mochi Bunny Card -->
+      <div class="pastel-stripes scallop-divider flex flex-col items-center justify-center p-8 sm:p-10 relative overflow-hidden">
+        <!-- Decorative tiny stars -->
+        <span class="absolute top-6 left-8 text-amber-400 text-lg animate-pulse">✦</span>
+        <span class="absolute bottom-8 left-10 text-teal-400 text-sm animate-bounce">★</span>
+        <span class="absolute top-12 right-10 text-pink-400 text-xl animate-pulse">♥</span>
+
+        <!-- Scalloped-style Frame -->
+        <div class="relative bg-white p-3 rounded-[2rem] shadow-lg border-[6px] border-[#f6a6c1] animate-float">
+          <div class="border-2 border-dashed border-[#f6a6c1] rounded-[1.4rem] p-4 sm:p-6 bg-gradient-to-b from-white to-[#fff0f6]">
+            <!-- Mochi Bunny SVG wearing Birthday Hat & holding Love Letter -->
+            <svg width="175" height="195" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="mx-auto">
+              <!-- Party Hat -->
+              <path d="M84 52L100 12L116 52Z" fill="#ff7aa2" stroke="#5a3345" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M89 39L111 35" stroke="#ffe066" stroke-width="4" stroke-linecap="round"/>
+              <path d="M86 47L114 43" stroke="#9bf6ff" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="100" cy="11" r="6" fill="#ffe066" stroke="#5a3345" stroke-width="2.5"/>
+
+              <!-- Left Ear -->
+              <ellipse cx="73" cy="68" rx="16" ry="34" transform="rotate(-14 73 68)" fill="#ffffff" stroke="#5a3345" stroke-width="3.5"/>
+              <ellipse cx="74" cy="70" rx="8" ry="22" transform="rotate(-14 74 70)" fill="#ffb3c6"/>
+
+              <!-- Right Ear -->
+              <ellipse cx="127" cy="68" rx="16" ry="34" transform="rotate(14 127 68)" fill="#ffffff" stroke="#5a3345" stroke-width="3.5"/>
+              <ellipse cx="126" cy="70" rx="8" ry="22" transform="rotate(14 126 70)" fill="#ffb3c6"/>
+
+              <!-- Body -->
+              <ellipse cx="100" cy="176" rx="42" ry="32" fill="#ffffff" stroke="#5a3345" stroke-width="3.5"/>
+
+              <!-- Head -->
+              <ellipse cx="100" cy="126" rx="54" ry="44" fill="#ffffff" stroke="#5a3345" stroke-width="3.5"/>
+
+              <!-- Rosy Cheeks -->
+              <ellipse cx="67" cy="136" rx="9" ry="5.5" fill="#ff9ebb" opacity="0.85"/>
+              <ellipse cx="133" cy="136" rx="9" ry="5.5" fill="#ff9ebb" opacity="0.85"/>
+
+              <!-- Eyes -->
+              <circle cx="80" cy="126" r="5" fill="#4a2838"/>
+              <circle cx="78.5" cy="124.2" r="1.8" fill="#ffffff"/>
+              <circle cx="120" cy="126" r="5" fill="#4a2838"/>
+              <circle cx="118.5" cy="124.2" r="1.8" fill="#ffffff"/>
+
+              <!-- Cute Nose & Smile -->
+              <path d="M97 132C97 130.5 103 130.5 103 132C103 134 100 136 100 136C100 136 97 134 97 132Z" fill="#ff6b9d"/>
+              <path d="M94 139C96.5 142 99 141 100 138C101 141 103.5 142 106 139" stroke="#5a3345" stroke-width="2.5" stroke-linecap="round"/>
+
+              <!-- Feet -->
+              <ellipse cx="77" cy="202" rx="14" ry="9" fill="#ffffff" stroke="#5a3345" stroke-width="3.5"/>
+              <ellipse cx="123" cy="202" rx="14" ry="9" fill="#ffffff" stroke="#5a3345" stroke-width="3.5"/>
+
+              <!-- Love Letter Envelope -->
+              <rect x="74" y="156" width="52" height="34" rx="6" fill="#ffc2d4" stroke="#5a3345" stroke-width="3"/>
+              <path d="M75 158L100 176L125 158" stroke="#5a3345" stroke-width="2.8" stroke-linejoin="round"/>
+              <!-- Tiny Heart Seal -->
+              <path d="M100 178C100 178 93 173 93 169.5C93 167.5 94.8 166 96.8 166C98.2 166 99.4 166.9 100 168C100.6 166.9 101.8 166 103.2 166C105.2 166 107 167.5 107 169.5C107 173 100 178 100 178Z" fill="#ff3377"/>
+
+              <!-- Paws holding letter -->
+              <ellipse cx="72" cy="172" rx="9" ry="7" fill="#ffffff" stroke="#5a3345" stroke-width="3"/>
+              <ellipse cx="128" cy="172" rx="9" ry="7" fill="#ffffff" stroke="#5a3345" stroke-width="3"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Caption Badge -->
+        <div class="mt-6 bg-white/90 px-5 py-2 rounded-full shadow-sm border border-pink-200 text-[#9c4c6e] font-semibold text-sm tracking-wide">
+          Mochi guards your gift ✨
+        </div>
+      </div>
+
+      <!-- Right Side: Mauve Passcode Keypad -->
+      <div class="bg-[#8c3f63] text-white flex flex-col items-center justify-center p-7 sm:p-10">
+        <!-- Badge -->
+        <div class="bg-white/15 border border-white/25 px-4 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase mb-3 flex items-center gap-1.5">
+          <span>🔒</span> Secret Access
+        </div>
+
+        <!-- Title & Subtitle -->
+        <h1 class="text-2xl sm:text-3xl font-bold text-center tracking-tight">Unlock Your Surprise</h1>
+        <p class="text-pink-100/90 text-sm mt-1 mb-5 text-center">Enter the 4-digit secret code</p>
+
+        <!-- 4 Digit Slots -->
+        <div id="code-slots" class="flex items-center justify-center gap-3 mb-2">
+          <div class="slot w-12 h-14 sm:w-14 sm:h-16 rounded-2xl bg-white/15 border-2 border-white/30 flex items-center justify-center text-2xl font-bold transition-all duration-200"></div>
+          <div class="slot w-12 h-14 sm:w-14 sm:h-16 rounded-2xl bg-white/15 border-2 border-white/30 flex items-center justify-center text-2xl font-bold transition-all duration-200"></div>
+          <div class="slot w-12 h-14 sm:w-14 sm:h-16 rounded-2xl bg-white/15 border-2 border-white/30 flex items-center justify-center text-2xl font-bold transition-all duration-200"></div>
+          <div class="slot w-12 h-14 sm:w-14 sm:h-16 rounded-2xl bg-white/15 border-2 border-white/30 flex items-center justify-center text-2xl font-bold transition-all duration-200"></div>
+        </div>
+
+        <!-- Error/Hint Message -->
+        <p id="lock-hint" class="h-6 text-xs sm:text-sm text-pink-200 font-medium mb-3 transition-opacity duration-300 opacity-0">
+          Hint: Our special day (DD/MM) 💕
+        </p>
+
+        <!-- Keypad Grid -->
+        <div class="grid grid-cols-3 gap-3 w-full max-w-[260px]">
+          <button type="button" data-num="1" class="keypad-btn h-13 sm:h-14 rounded-2xl bg-white text-[#6d2d4a] font-bold text-xl shadow-md hover:bg-pink-50 cursor-pointer">1</button>
+          <button type="button" data-num="2" class="keypad-btn h-13 sm:h-14 rounded-2xl bg-white text-[#6d2d4a] font-bold text-xl shadow-md hover:bg-pink-50 cursor-pointer">2</button>
+          <button type="button" data-num="3" class="keypad-btn h-13 sm:h-14 rounded-2xl bg-white text-[#6d2d4a] font-bold text-xl shadow-md hover:bg-pink-50 cursor-pointer">3</button>
+          <button type="button" data-num="4" class="keypad-btn h-13 sm:h-14 rounded-2xl bg-white text-[#6d2d4a] font-bold text-xl shadow-md hover:bg-pink-50 cursor-pointer">4</button>
+          <button type="button" data-num="5" class="keypad-btn h-13 sm:h-14 rounded-2xl bg-white text-[#6d2d4a] font-bold text-xl shadow-md hover:bg-pink-50 cursor-pointer">5</button>
+          <button type="button" data-num="6" class="keypad-btn h-13 sm:h-14 rounded-2xl bg-white text-[#6d2d4a] font-bold text-xl shadow-md hover:bg-pink-50 cursor-pointer">6</button>
+          <button type="button" data-num="7" class="keypad-btn h-13 sm:h-14 rounded-2xl bg-white text-[#6d2d4a] font-bold text-xl shadow-md hover:bg-pink-50 cursor-pointer">7</button>
+          <button type="button" data-num="8" class="keypad-btn h-13 sm:h-14 rounded-2xl bg-white text-[#6d2d4a] font-bold text-xl shadow-md hover:bg-pink-50 cursor-pointer">8</button>
+          <button type="button" data-num="9" class="keypad-btn h-13 sm:h-14 rounded-2xl bg-white text-[#6d2d4a] font-bold text-xl shadow-md hover:bg-pink-50 cursor-pointer">9</button>
+          
+          <!-- Backspace -->
+          <button type="button" id="btn-backspace" aria-label="Backspace" class="keypad-btn h-13 sm:h-14 rounded-2xl bg-pink-200/90 text-[#6d2d4a] font-bold text-lg shadow-md hover:bg-pink-100 flex items-center justify-center cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+          </button>
+          
+          <!-- 0 -->
+          <button type="button" data-num="0" class="keypad-btn h-13 sm:h-14 rounded-2xl bg-white text-[#6d2d4a] font-bold text-xl shadow-md hover:bg-pink-50 cursor-pointer">0</button>
+          
+          <!-- Heart Submit Button -->
+          <button type="button" id="btn-submit" aria-label="Unlock" class="keypad-btn h-13 sm:h-14 rounded-2xl bg-gradient-to-tr from-[#ff4d88] to-[#ff85a2] text-white font-bold text-xl shadow-lg hover:brightness-110 flex items-center justify-center cursor-pointer">
+            ❤
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 2: ROMANTIC MESSAGE ==================== -->
+    <section id="scene-message" class="scene hidden-scene w-full max-w-2xl mx-auto">
+      <div class="bg-white/95 backdrop-blur-sm rounded-[2.5rem] p-8 sm:p-12 shadow-2xl border-4 border-[#f6a6c1] text-center relative overflow-hidden">
+        <!-- Decorative Top Heart -->
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-pink-100 text-3xl mb-5 shadow-inner animate-float">
+          💌
+        </div>
+
+        <!-- Prominent Exact Arabic Greeting -->
+        <h2 dir="rtl" class="font-ar text-3xl sm:text-5xl font-extrabold text-[#ff4d88] drop-shadow-sm mb-4 leading-tight">
+          كل سنة و انت طيب يا ثغنن
+        </h2>
+
+        <div class="w-24 h-1 bg-gradient-to-r from-transparent via-[#ff85a2] to-transparent mx-auto my-5 rounded-full"></div>
+
+        <!-- English Romantic Quote -->
+        <p class="font-serif-en italic text-xl sm:text-2xl font-semibold text-[#7a3153] leading-relaxed tracking-wide px-2">
+          "I hope to spend my life with you always, I will always choose you."
+        </p>
+
+        <!-- Typing Subtitle -->
+        <div class="min-h-[36px] mt-5 flex items-center justify-center">
+          <p id="typewriter-subtitle" class="text-base sm:text-lg font-bold text-[#a54c73] tracking-wide"></p>
+        </div>
+
+        <!-- Button to go to Cake Scene -->
+        <div id="to-cake-container" class="mt-9 opacity-0 transform translate-y-3 transition-all duration-700">
+          <button type="button" id="btn-to-cake" class="px-8 py-4 rounded-full bg-gradient-to-r from-[#ff4d88] to-[#ff85a2] text-white font-bold text-lg shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all cursor-pointer">
+            Make a Wish & See Your Cake 🎂
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 3: INTERACTIVE BIRTHDAY CAKE & EXTRAS ==================== -->
+    <section id="scene-cake" class="scene hidden-scene w-full max-w-2xl mx-auto">
+      <div class="bg-white/95 backdrop-blur-sm rounded-[2.5rem] p-6 sm:p-10 shadow-2xl border-4 border-[#f6a6c1] text-center relative overflow-hidden">
+        
+        <!-- Arabic Wish Instruction Header -->
+        <div id="wish-header" class="transition-all duration-500">
+          <h2 dir="rtl" class="font-ar text-2xl sm:text-3xl font-extrabold text-[#7a3153]">
+            تمني أمنية و أطفئ الشمع ✨
+          </h2>
+          
+          <!-- Countdown Progress Bar -->
+          <div class="mt-4 max-w-sm mx-auto">
+            <p dir="rtl" id="countdown-text" class="font-ar text-sm font-bold text-[#ff4d88] mb-2">
+              الشموع هتطفي لوحدها خلال 8 ثواني...
+            </p>
+            <div class="w-full h-3 bg-pink-100 rounded-full overflow-hidden border border-pink-200">
+              <div id="countdown-bar" class="h-full bg-gradient-to-r from-[#ff85a2] to-[#ff4d88] rounded-full transition-all duration-1000 ease-linear" style="width: 100%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Celebration Message (Hidden until candles blown out) -->
+        <div id="celebration-header" class="hidden opacity-0 transform scale-95 transition-all duration-700">
+          <h2 dir="rtl" class="font-ar text-2xl sm:text-3xl font-extrabold text-[#ff4d88] leading-snug">
+            أمنيتك هتتحقق يا أحلى سمسمتي في الدنيا! 💖
+          </h2>
+          <p dir="rtl" class="font-ar text-base sm:text-lg font-bold text-[#7a3153] mt-2">
+            كل سنة وأنتي طيبة ومنورة حياتي 🎂✨
+          </p>
+        </div>
+
+        <!-- Pure CSS Tiered Birthday Cake -->
+        <div class="relative mt-16 sm:mt-20 mb-8 flex flex-col items-center justify-center cursor-pointer" id="cake-interactive" title="Click to blow out candles">
+          
+          <!-- Candles Row (5 Candles) -->
+          <div class="flex items-end justify-center gap-4 sm:gap-5 relative z-20 -mb-2">
+            <div class="candle relative w-3.5 h-12 rounded-t-md bg-gradient-to-b from-[#ffe066] to-[#ffbe0b] shadow-sm border border-[#e09f00]">
+              <div class="w-0.5 h-2.5 bg-[#4a2838] mx-auto -mt-2 rounded-full"></div>
+              <div class="flame"></div>
+              <div class="smoke"></div>
+            </div>
+            <div class="candle relative w-3.5 h-14 rounded-t-md bg-gradient-to-b from-[#a0c4ff] to-[#6ea8fe] shadow-sm border border-[#4a8ae6]">
+              <div class="w-0.5 h-2.5 bg-[#4a2838] mx-auto -mt-2 rounded-full"></div>
+              <div class="flame"></div>
+              <div class="smoke"></div>
+            </div>
+            <div class="candle relative w-4 h-16 rounded-t-md bg-gradient-to-b from-[#ff85a2] to-[#ff4d88] shadow-sm border border-[#d6336c]">
+              <div class="w-0.5 h-2.5 bg-[#4a2838] mx-auto -mt-2 rounded-full"></div>
+              <div class="flame"></div>
+              <div class="smoke"></div>
+            </div>
+            <div class="candle relative w-3.5 h-14 rounded-t-md bg-gradient-to-b from-[#caffbf] to-[#80ed99] shadow-sm border border-[#52b788]">
+              <div class="w-0.5 h-2.5 bg-[#4a2838] mx-auto -mt-2 rounded-full"></div>
+              <div class="flame"></div>
+              <div class="smoke"></div>
+            </div>
+            <div class="candle relative w-3.5 h-12 rounded-t-md bg-gradient-to-b from-[#ffd6a5] to-[#ffad60] shadow-sm border border-[#e08e45]">
+              <div class="w-0.5 h-2.5 bg-[#4a2838] mx-auto -mt-2 rounded-full"></div>
+              <div class="flame"></div>
+              <div class="smoke"></div>
+            </div>
+          </div>
+
+          <!-- Top Tier -->
+          <div class="relative w-44 sm:w-52 h-16 bg-[#fbd3e2] rounded-t-2xl border-b-4 border-[#f0a8c2] shadow-inner z-10 overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-5 bg-white rounded-b-xl flex justify-around">
+              <div class="w-5 h-7 bg-white rounded-b-full -mt-1"></div>
+              <div class="w-6 h-5 bg-white rounded-b-full -mt-1"></div>
+              <div class="w-5 h-8 bg-white rounded-b-full -mt-1"></div>
+              <div class="w-6 h-6 bg-white rounded-b-full -mt-1"></div>
+              <div class="w-5 h-7 bg-white rounded-b-full -mt-1"></div>
+            </div>
+            <span class="absolute bottom-3 left-6 w-2 h-1 bg-[#ff4d88] rounded-full rotate-12"></span>
+            <span class="absolute bottom-5 left-16 w-2 h-1 bg-[#ffe066] rounded-full -rotate-45"></span>
+          </div>
+
+          <!-- Bottom Tier -->
+          <div class="relative w-60 sm:w-72 h-20 bg-[#f9bfd5] rounded-t-xl rounded-b-lg border-b-4 border-[#e895b5] shadow-md overflow-hidden -mt-1">
+            <div class="absolute top-0 left-0 right-0 h-5 bg-[#fff5f8] rounded-b-xl flex justify-around">
+              <div class="w-6 h-7 bg-[#fff5f8] rounded-b-full -mt-1"></div>
+              <div class="w-7 h-5 bg-[#fff5f8] rounded-b-full -mt-1"></div>
+              <div class="w-6 h-8 bg-[#fff5f8] rounded-b-full -mt-1"></div>
+              <div class="w-7 h-6 bg-[#fff5f8] rounded-b-full -mt-1"></div>
+              <div class="w-6 h-7 bg-[#fff5f8] rounded-b-full -mt-1"></div>
+              <div class="w-6 h-5 bg-[#fff5f8] rounded-b-full -mt-1"></div>
+            </div>
+            <span class="absolute bottom-4 left-10 w-2.5 h-1.5 bg-[#ff4d88] rounded-full rotate-12"></span>
+            <span class="absolute bottom-6 right-12 w-2.5 h-1.5 bg-[#a0c4ff] rounded-full -rotate-12"></span>
+            <span class="absolute bottom-3 left-1/2 w-2.5 h-1.5 bg-[#ffe066] rounded-full rotate-45"></span>
+          </div>
+
+          <!-- Cake Plate -->
+          <div class="w-72 sm:w-80 h-4 bg-white rounded-full shadow-lg border-2 border-pink-100 -mt-1"></div>
+        </div>
+
+        <!-- Blow Out Now Button -->
+        <button type="button" id="btn-blow-now" class="px-6 py-3 rounded-full bg-gradient-to-r from-[#ff4d88] to-[#ff85a2] text-white font-bold text-base shadow-lg hover:scale-105 active:scale-95 transition-all cursor-pointer mb-4">
+          Blow Out Candles Now 🌬️✨
+        </button>
+
+        <!-- Post-Candle Celebration Extras -->
+        <div id="extras-container" class="hidden opacity-0 transform translate-y-4 transition-all duration-700 space-y-6 mt-4">
+          
+          <!-- a) Open Love Letter Button -->
+          <button type="button" id="btn-open-letter" class="px-7 py-3 rounded-full bg-white text-[#ff4d88] border-2 border-[#f6a6c1] font-bold text-base shadow-md hover:bg-pink-50 hover:scale-105 active:scale-95 transition-all cursor-pointer">
+            Open My Love Letter 💌
+          </button>
+
+          <!-- b) Interactive Reasons I Love You Card -->
+          <div dir="rtl" class="bg-gradient-to-br from-[#fff5f8] to-[#fde6ee] rounded-2xl p-5 border-2 border-[#f6a6c1]/70 shadow-sm max-w-md mx-auto">
+            <h3 class="font-ar text-lg font-extrabold text-[#8c3f63] mb-2">أسباب بحبك عشانها 💕</h3>
+            <p id="reason-text" class="font-ar text-base font-bold text-[#ff4d88] min-h-[28px] transition-all duration-200">
+              اضغطي هنا عشان تعرفي أول سبب ✨
+            </p>
+            <button type="button" id="btn-next-reason" class="mt-3 px-5 py-2 rounded-full bg-[#ff4d88] text-white font-ar font-bold text-sm shadow hover:brightness-110 active:scale-95 transition-all cursor-pointer">
+              سبب تاني 💗
+            </button>
+          </div>
+
+          <!-- c) Heartfelt Closing Note Card (Lined-Paper "Letter From My Heart") -->
+          <div dir="ltr" class="relative max-w-xl mx-auto rounded-3xl p-6 sm:p-8 shadow-lg border-2 border-[#f6a6c1]/90 overflow-hidden text-left"
+               style="background: repeating-linear-gradient(to bottom, #fffdf7 0px, #fffdf7 27px, #f2dfc8 28px); box-shadow: 0 10px 30px rgba(140, 63, 99, 0.12);">
+            
+            <!-- Subtle Pink Floral / Blossom Accent (Top Right) -->
+            <div class="absolute top-3 right-4 flex flex-col items-end pointer-events-none opacity-80">
+              <span class="text-xl sm:text-2xl">🌸</span>
+              <span class="text-sm sm:text-base -mt-1 mr-3">🌸</span>
+            </div>
+
+            <!-- Title -->
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-[#e85d88] mb-3 tracking-wide drop-shadow-sm" style="font-family: 'Quicksand', sans-serif;">
+              Letter From My Heart
+            </h3>
+
+            <!-- Exact English Letter Content -->
+            <div class="relative z-10 text-[#6d3832] text-sm sm:text-[15px] font-semibold leading-[28px] space-y-3 pb-10 sm:pb-8 sm:pl-20">
+              <p>
+                You make my life feel more beautiful and meaningful, and I feel so lucky to have you. I love you wholeheartedly, and I can't wait to continue loving you for the rest of my life.
+              </p>
+              <p>
+                You make me smile, you make me feel safe, and you bring so much happiness into my world. I know I tell you this every day, but you truly are the most beautiful person in my eyes.
+              </p>
+              <p>
+                Thank you for being you and for filling my heart with so much love. No matter what happens, I will always choose you.
+              </p>
+            </div>
+
+            <!-- Cute Cat Holding a Heart SVG (Bottom Left) -->
+            <div class="absolute bottom-0 left-1 sm:left-2 w-20 h-20 sm:w-24 sm:h-24 pointer-events-none z-20">
+              <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                <!-- Left Ear -->
+                <path d="M22 54 L28 24 L48 40 Z" fill="#f4b183" stroke="#5a3345" stroke-width="3" stroke-linejoin="round"/>
+                <!-- Right Ear -->
+                <path d="M72 40 L92 24 L98 54 Z" fill="#ffffff" stroke="#5a3345" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M78 39 L89 29 L93 48 Z" fill="#ffb3c6"/>
+                <!-- Head/Body -->
+                <ellipse cx="60" cy="76" rx="38" ry="32" fill="#ffffff" stroke="#5a3345" stroke-width="3"/>
+                <!-- Orange calico patch -->
+                <path d="M26 62 C36 46, 56 45, 58 64 C44 68, 32 68, 26 62 Z" fill="#f4b183"/>
+                <!-- Eyes (happy curves) -->
+                <path d="M40 70 Q44 65 48 70" stroke="#5a3345" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <path d="M72 70 Q76 65 80 70" stroke="#5a3345" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <!-- Blush -->
+                <ellipse cx="36" cy="78" rx="6" ry="3.5" fill="#ff9ebb" opacity="0.85"/>
+                <ellipse cx="84" cy="78" rx="6" ry="3.5" fill="#ff9ebb" opacity="0.85"/>
+                <!-- Mouth -->
+                <path d="M56 76 Q60 80 64 76" stroke="#5a3345" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                <!-- Heart held in paws -->
+                <path d="M60 108 C60 108 38 94 38 82 C38 74 44 69 51 69 C55 69 58 71 60 75 C62 71 65 69 69 69 C76 69 82 74 82 82 C82 94 60 108 60 108 Z" fill="#ff4d6d" stroke="#5a3345" stroke-width="2.8" stroke-linejoin="round"/>
+                <!-- Paws -->
+                <ellipse cx="42" cy="96" rx="8" ry="11" transform="rotate(-15 42 96)" fill="#ffffff" stroke="#5a3345" stroke-width="2.8"/>
+                <ellipse cx="78" cy="96" rx="8" ry="11" transform="rotate(15 78 96)" fill="#f4b183" stroke="#5a3345" stroke-width="2.8"/>
+                <!-- Floating tiny hearts -->
+                <text x="86" y="42" font-size="14" fill="#ff4d6d">♥</text>
+                <text x="98" y="34" font-size="10" fill="#ff85a2">♥</text>
+              </svg>
+            </div>
+
+            <!-- Signature (Bottom Right) -->
+            <p class="relative z-10 text-right font-bold italic text-[#e85d88] text-base sm:text-lg mt-2">
+              Always, forever. ♥
+            </p>
+          </div>
+
+          <!-- d) Replay Surprise Button -->
+          <div class="pt-2">
+            <button type="button" id="btn-replay" class="px-6 py-2.5 rounded-full bg-[#8c3f63] text-white font-bold text-sm shadow-md hover:bg-[#722e4f] active:scale-95 transition-all cursor-pointer">
+              Replay Surprise 🔄
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== LOVE LETTER MODAL POPUP ==================== -->
+  <div id="letter-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-sm p-4">
+    <div class="modal-pop relative bg-[#fff9fb] w-full max-w-lg rounded-[2rem] p-7 sm:p-9 shadow-2xl border-4 border-[#f6a6c1] text-center">
+      <!-- Close Button -->
+      <button type="button" id="btn-close-letter" aria-label="Close letter" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-pink-100 text-[#8c3f63] font-bold hover:bg-pink-200 transition-colors cursor-pointer flex items-center justify-center">
+        ✕
+      </button>
+
+      <div class="text-4xl mb-3">💌</div>
+      <h3 class="font-script text-2xl sm:text-3xl text-[#ff4d88] mb-4">My Dearest Yasminty,</h3>
+
+      <div dir="rtl" class="font-ar text-[#6d2d4a] text-base sm:text-lg leading-loose space-y-3 text-right bg-white/80 rounded-2xl p-5 border border-pink-200 shadow-inner">
+        <p>كل سنة وأنتي أحلى وأغلى حاجة في حياتي يا سمسمتي ✨</p>
+        <p>من أول يوم دخلتي فيه حياتي، كل حاجة بقت ليها طعم ولون مختلف. وجودك جنبي بيديني طاقة وسعادة ملهاش وصف.</p>
+        <p>أتمنى لك سنة جديدة مليانة ضحك، نجاح، وراحة بال، وإننا دايماً نفضل سوا في كل أعياد ميلادك الجاية.</p>
+        <p class="font-extrabold text-[#ff4d88] text-left pt-2">بحبك دايماً وأبداً 💕</p>
+      </div>
+
+      <button type="button" id="btn-close-letter-bottom" class="mt-6 px-7 py-2.5 rounded-full bg-gradient-to-r from-[#ff4d88] to-[#ff85a2] text-white font-bold text-sm shadow-md hover:scale-105 active:scale-95 transition-all cursor-pointer">
+        Close with Love ❤
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // ================== CONFIGURATION ==================
+    const SECRET_CODE = "2312";
+    const SUBTITLE_TEXT = "To my favorite person, Yasminty ✨";
+    const CANDLE_SECONDS = 8;
+
+    const LOVE_REASONS = [
+      "ضحكتك اللي بتنور الدنيا كلها ✨",
+      "قلبك الطيب والحنين اللي مفيش زيه 💕",
+      "إنك دايماً بتدعمني وبتفهميني من غير كلام 🌸",
+      "وجودك جنبي بيخلي كل يوم أحلى وأهدى 💗",
+      "تفاصيلك الصغيرة اللي بتخطف قلبي كل مرة 🎀",
+      "Because you make my whole world brighter! 🌍💖"
+    ];
+
+    // ================== STATE ==================
+    let enteredCode = "";
+    let isLocked = true;
+    let countdownInterval = null;
+    let candlesExtinguished = false;
+    let typewriterInterval = null;
+    let reasonIndex = -1;
+
+    // ================== WEB AUDIO API (SYNTHESIZED AUDIO) ==================
+    let audioCtx = null;
+    let musicInterval = null;
+    let isMusicPlaying = false;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.25, type = "sine", volume = 0.12, delay = 0) {
+      const ctx = getAudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(volume, ctx.currentTime + delay + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + delay);
+      osc.stop(ctx.currentTime + delay + duration + 0.05);
+    }
+
+    // Soft unlock chime
+    function playUnlockChime() {
+      const notes = [523.25, 659.25, 783.99, 1046.50]; // C5 E5 G5 C6
+      notes.forEach((n, i) => playTone(n, 0.35, "sine", 0.12, i * 0.09));
+    }
+
+    // Joyful Happy Birthday melody chime
+    function playBirthdayMelody() {
+      const melody = [
+        [261.63, 0.25], [261.63, 0.25], [293.66, 0.45], [261.63, 0.45], [349.23, 0.45], [329.63, 0.8],
+        [261.63, 0.25], [261.63, 0.25], [293.66, 0.45], [261.63, 0.45], [392.00, 0.45], [349.23, 0.8]
+      ];
+      let t = 0;
+      melody.forEach(([freq, dur]) => {
+        playTone(freq, dur, "triangle", 0.11, t);
+        playTone(freq * 2, dur * 0.8, "sine", 0.04, t);
+        t += dur + 0.05;
+      });
+    }
+
+    // Ambient gentle music-box lullaby loop
+    const musicToggleBtn = document.getElementById("btn-music-toggle");
+    const musicIcon = document.getElementById("music-icon");
+    const musicLabel = document.getElementById("music-label");
+
+    function startMusicBox() {
+      const lullabyNotes = [523.25, 659.25, 587.33, 659.25, 783.99, 659.25, 587.33, 493.88];
+      let step = 0;
+      musicInterval = setInterval(() => {
+        playTone(lullabyNotes[step % lullabyNotes.length], 0.9, "sine", 0.045, 0);
+        if (step % 4 === 0) {
+          playTone(lullabyNotes[step % lullabyNotes.length] / 2, 1.4, "sine", 0.025, 0);
+        }
+        step++;
+      }, 650);
+    }
+
+    musicToggleBtn.addEventListener("click", () => {
+      if (isMusicPlaying) {
+        clearInterval(musicInterval);
+        isMusicPlaying = false;
+        musicIcon.textContent = "🔇";
+        musicLabel.textContent = "Music Box";
+        musicToggleBtn.classList.remove("music-playing");
+      } else {
+        getAudioCtx();
+        startMusicBox();
+        isMusicPlaying = true;
+        musicIcon.textContent = "🎵";
+        musicLabel.textContent = "Playing";
+        musicToggleBtn.classList.add("music-playing");
+      }
+    });
+
+    // ================== ELEMENTS ==================
+    const sceneLock = document.getElementById("scene-lock");
+    const sceneMessage = document.getElementById("scene-message");
+    const sceneCake = document.getElementById("scene-cake");
+
+    const slots = document.querySelectorAll("#code-slots .slot");
+    const lockHint = document.getElementById("lock-hint");
+    const codeSlotsContainer = document.getElementById("code-slots");
+    const keypadBtns = document.querySelectorAll(".keypad-btn[data-num]");
+    const btnBackspace = document.getElementById("btn-backspace");
+    const btnSubmit = document.getElementById("btn-submit");
+
+    const typewriterEl = document.getElementById("typewriter-subtitle");
+    const toCakeContainer = document.getElementById("to-cake-container");
+    const btnToCake = document.getElementById("btn-to-cake");
+
+    const countdownText = document.getElementById("countdown-text");
+    const countdownBar = document.getElementById("countdown-bar");
+    const wishHeader = document.getElementById("wish-header");
+    const celebrationHeader = document.getElementById("celebration-header");
+    const btnBlowNow = document.getElementById("btn-blow-now");
+    const cakeInteractive = document.getElementById("cake-interactive");
+    const extrasContainer = document.getElementById("extras-container");
+
+    const btnOpenLetter = document.getElementById("btn-open-letter");
+    const letterModal = document.getElementById("letter-modal");
+    const btnCloseLetter = document.getElementById("btn-close-letter");
+    const btnCloseLetterBottom = document.getElementById("btn-close-letter-bottom");
+
+    const reasonText = document.getElementById("reason-text");
+    const btnNextReason = document.getElementById("btn-next-reason");
+    const btnReplay = document.getElementById("btn-replay");
+
+    // ================== BACKGROUND FLOATING HEARTS ==================
+    function createBackgroundHearts() {
+      const container = document.getElementById("bg-hearts-container");
+      const symbols = ["♥", "✦", "♡", "✿"];
+      const colors = ["#ff85a2", "#ffb3c6", "#f6a6c1", "#ffd1dc"];
+
+      for (let i = 0; i < 20; i++) {
+        const span = document.createElement("span");
+        span.className = "bg-heart";
+        span.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        span.style.left = Math.random() * 100 + "vw";
+        span.style.fontSize = (Math.random() * 14 + 12) + "px";
+        span.style.color = colors[Math.floor(Math.random() * colors.length)];
+        span.style.animationDuration = (Math.random() * 10 + 9) + "s";
+        span.style.animationDelay = (Math.random() * 8) + "s";
+        container.appendChild(span);
+      }
+    }
+    createBackgroundHearts();
+
+    // ================== CONFETTI & HEARTS CANVAS ==================
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    let confettiParticles = [];
+    let confettiAnimationId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti(count = 100) {
+      const colors = ["#ff4d88", "#ff85a2", "#ffe066", "#72efdd", "#a0c4ff", "#ffb3c6", "#ffffff"];
+      for (let i = 0; i < count; i++) {
+        const isHeart = Math.random() < 0.25;
+        confettiParticles.push({
+          x: canvas.width * Math.random(),
+          y: -20 - Math.random() * 150,
+          w: Math.random() * 10 + 6,
+          h: Math.random() * 6 + 4,
+          size: Math.random() * 10 + 10,
+          isHeart,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: Math.random() * 3.5 + 2.5,
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 10,
+          opacity: 1
+        });
+      }
+      if (!confettiAnimationId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiParticles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rotation += p.vRot;
+        if (p.y > canvas.height + 20) p.opacity -= 0.05;
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.opacity);
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        if (p.isHeart) {
+          ctx.fillStyle = p.color;
+          ctx.font = `${p.size}px sans-serif`;
+          ctx.fillText("♥", -p.size / 2, p.size / 2);
+        } else {
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        }
+        ctx.restore();
+      });
+
+      confettiParticles = confettiParticles.filter(p => p.opacity > 0 && p.y < canvas.height + 60);
+
+      if (confettiParticles.length > 0) {
+        confettiAnimationId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimationId = null;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    // ================== SCENE SWITCHING ==================
+    function showScene(target) {
+      [sceneLock, sceneMessage, sceneCake].forEach(s => {
+        s.classList.remove("active-scene");
+        s.classList.add("hidden-scene");
+      });
+      target.classList.remove("hidden-scene");
+      target.classList.add("active-scene");
+    }
+
+    // ================== SCENE 1: LOCK SCREEN LOGIC ==================
+    function updateSlots() {
+      slots.forEach((slot, i) => {
+        if (i < enteredCode.length) {
+          slot.textContent = enteredCode[i];
+          slot.classList.add("bg-white/30", "border-white", "scale-105");
+        } else {
+          slot.textContent = "";
+          slot.classList.remove("bg-white/30", "border-white", "scale-105");
+        }
+      });
+    }
+
+    function handleDigit(num) {
+      if (!isLocked || enteredCode.length >= 4) return;
+      playTone(620 + Number(num) * 28, 0.08, "sine", 0.05);
+      enteredCode += num;
+      updateSlots();
+      lockHint.style.opacity = "0";
+      if (enteredCode.length === 4) {
+        setTimeout(checkCode, 220);
+      }
+    }
+
+    function handleBackspace() {
+      if (!isLocked || enteredCode.length === 0) return;
+      enteredCode = enteredCode.slice(0, -1);
+      updateSlots();
+    }
+
+    function checkCode() {
+      if (enteredCode === SECRET_CODE) {
+        isLocked = false;
+        playUnlockChime();
+        launchConfetti(110);
+        setTimeout(() => {
+          showScene(sceneMessage);
+          startSubtitleTypewriter();
+        }, 450);
+      } else {
+        playTone(220, 0.25, "sawtooth", 0.05);
+        codeSlotsContainer.classList.add("animate-shake");
+        lockHint.style.opacity = "1";
+        setTimeout(() => {
+          codeSlotsContainer.classList.remove("animate-shake");
+          enteredCode = "";
+          updateSlots();
+        }, 500);
+      }
+    }
+
+    keypadBtns.forEach(btn => btn.addEventListener("click", () => handleDigit(btn.dataset.num)));
+    btnBackspace.addEventListener("click", handleBackspace);
+    btnSubmit.addEventListener("click", checkCode);
+
+    window.addEventListener("keydown", (e) => {
+      if (!isLocked) return;
+      if (e.key >= "0" && e.key <= "9") handleDigit(e.key);
+      if (e.key === "Backspace") handleBackspace();
+      if (e.key === "Enter") checkCode();
+    });
+
+    // ================== SCENE 2: SUBTITLE TYPEWRITER ==================
+    function startSubtitleTypewriter() {
+      typewriterEl.innerHTML = "";
+      toCakeContainer.classList.add("opacity-0", "translate-y-3");
+
+      let index = 0;
+      const cursor = document.createElement("span");
+      cursor.className = "cursor-blink";
+      typewriterEl.appendChild(cursor);
+
+      clearInterval(typewriterInterval);
+      typewriterInterval = setInterval(() => {
+        if (index < SUBTITLE_TEXT.length) {
+          cursor.insertAdjacentText("beforebegin", SUBTITLE_TEXT.charAt(index));
+          index++;
+        } else {
+          clearInterval(typewriterInterval);
+          cursor.remove();
+          setTimeout(() => {
+            toCakeContainer.classList.remove("opacity-0", "translate-y-3");
+          }, 300);
+        }
+      }, 55);
+    }
+
+    btnToCake.addEventListener("click", () => {
+      playTone(784, 0.2, "sine", 0.08);
+      goToCakeScene();
+    });
+
+    // ================== SCENE 3: BIRTHDAY CAKE & 8S TIMER ==================
+    function goToCakeScene() {
+      showScene(sceneCake);
+      candlesExtinguished = false;
+
+      wishHeader.classList.remove("hidden", "opacity-0");
+      celebrationHeader.classList.add("hidden", "opacity-0", "scale-95");
+      btnBlowNow.classList.remove("hidden");
+      extrasContainer.classList.add("hidden", "opacity-0", "translate-y-4");
+
+      document.querySelectorAll(".flame").forEach(f => f.classList.remove("extinguished"));
+      document.querySelectorAll(".smoke").forEach(s => s.classList.remove("active"));
+
+      let remaining = CANDLE_SECONDS;
+      countdownText.textContent = `الشموع هتطفي لوحدها خلال ${remaining} ثواني...`;
+      countdownBar.style.transition = "none";
+      countdownBar.style.width = "100%";
+
+      void countdownBar.offsetWidth;
+      countdownBar.style.transition = `width ${CANDLE_SECONDS}s linear`;
+      countdownBar.style.width = "0%";
+
+      clearInterval(countdownInterval);
+      countdownInterval = setInterval(() => {
+        remaining--;
+        if (remaining > 0) {
+          countdownText.textContent = `الشموع هتطفي لوحدها خلال ${remaining} ${remaining === 1 ? "ثانية" : "ثواني"}...`;
+        } else {
+          countdownText.textContent = "الشموع اتطفت! ✨";
+          clearInterval(countdownInterval);
+          blowOutCandles();
+        }
+      }, 1000);
+    }
+
+    function blowOutCandles() {
+      if (candlesExtinguished) return;
+      candlesExtinguished = true;
+      clearInterval(countdownInterval);
+
+      const flames = document.querySelectorAll(".flame");
+      const smokes = document.querySelectorAll(".smoke");
+
+      flames.forEach((flame, idx) => {
+        setTimeout(() => {
+          flame.classList.add("extinguished");
+          smokes[idx].classList.add("active");
+        }, idx * 170);
+      });
+
+      setTimeout(() => {
+        wishHeader.classList.add("hidden");
+        btnBlowNow.classList.add("hidden");
+
+        celebrationHeader.classList.remove("hidden");
+        extrasContainer.classList.remove("hidden");
+
+        setTimeout(() => {
+          celebrationHeader.classList.remove("opacity-0", "scale-95");
+          extrasContainer.classList.remove("opacity-0", "translate-y-4");
+        }, 60);
+
+        playBirthdayMelody();
+        launchConfetti(160);
+        setTimeout(() => launchConfetti(100), 900);
+        setTimeout(() => launchConfetti(80), 1800);
+      }, flames.length * 170 + 350);
+    }
+
+    btnBlowNow.addEventListener("click", blowOutCandles);
+    cakeInteractive.addEventListener("click", blowOutCandles);
+
+    // ================== EXTRAS: LOVE LETTER MODAL ==================
+    function openLetter() {
+      letterModal.classList.remove("hidden");
+      letterModal.classList.add("flex");
+      playTone(659.25, 0.25, "sine", 0.08);
+    }
+    function closeLetter() {
+      letterModal.classList.add("hidden");
+      letterModal.classList.remove("flex");
+    }
+    btnOpenLetter.addEventListener("click", openLetter);
+    btnCloseLetter.addEventListener("click", closeLetter);
+    btnCloseLetterBottom.addEventListener("click", closeLetter);
+    letterModal.addEventListener("click", (e) => {
+      if (e.target === letterModal) closeLetter();
+    });
+
+    // ================== EXTRAS: REASONS I LOVE YOU ==================
+    btnNextReason.addEventListener("click", () => {
+      reasonIndex = (reasonIndex + 1) % LOVE_REASONS.length;
+      reasonText.style.opacity = "0";
+      reasonText.style.transform = "translateY(6px)";
+      playTone(587.33 + reasonIndex * 35, 0.14, "sine", 0.06);
+      setTimeout(() => {
+        reasonText.textContent = LOVE_REASONS[reasonIndex];
+        reasonText.style.opacity = "1";
+        reasonText.style.transform = "translateY(0)";
+      }, 180);
+    });
+
+    // ================== REPLAY SURPRISE ==================
+    btnReplay.addEventListener("click", () => {
+      enteredCode = "";
+      isLocked = true;
+      reasonIndex = -1;
+      reasonText.textContent = "اضغطي هنا عشان تعرفي أول سبب ✨";
+      updateSlots();
+      lockHint.style.opacity = "0";
+      showScene(sceneLock);
+    });
+  </script>
+</body>
+</html>
